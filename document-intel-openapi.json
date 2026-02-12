@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Document Intelligence Tool",
+    "description": "Extracts text and fields from documents",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://fc-form-recognizer-01.cognitiveservices.azure.com/"
+    }
+  ],
+  "paths": {
+    "/documentintelligence/documentModels/prebuilt-idDocument:analyze": {
+      "post": {
+        "operationId": "analyzeIdDocument",
+        "summary": "Analyze identity document",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "urlSource": {
+                    "type": "string",
+                    "description": "URL of the document to analyze"
+                  }
+                },
+                "required": ["urlSource"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful analysis"
+          }
+        }
+      }
+    }
+  }
+}
